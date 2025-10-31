@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORK HOURS +</title>
+    <!-- Google Fonts Import -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #10b981;
+            --primary-hover-color: #059669;
+            --secondary-color: #ef4444;
+            --secondary-hover-color: #dc2626;
+            --background-color: #f7fafc;
+            --text-color: #1f2937;
+            --card-background: #ffffff;
+            --border-color: #e5e7eb;
+            --input-background: #ffffff;
+            --footer-background: #ffffff;
+            --toast-success-bg: #10b981;
+            --toast-error-bg: #ef4444;
+            --toast-text-color: #ffffff;
+            --table-header-bg: #059669;
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #34d399;
+            --primary-hover-color: #10b981;
+            --secondary-color: #f87171;
+            --secondary-hover-color: #ef4444;
+            --background-color: #111827;
+            --text-color: #d1d5db;
+            --card-background: #1f2937;
+            --border-color: #374151;
+            --input-background: #374151;
+            --footer-background: #1f2937;
+            --toast-success-bg: #34d399;
+            --toast-error-bg: #f87171;
+            --toast-text-color: #111827;
+            --table-header-bg: #10b981;
+        }
+        
+        body {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container { padding: 20px; padding-bottom: 90px; }
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .header {
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-hover-color));
+            color: white; padding: 20px; text-align: center; font-size: 1.5em;
+            font-weight: 600; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card {
+            background-color: var(--card-background); padding: 25px; border-radius: 12px;
+            margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-color);
+        }
+        
+        .card h2 { margin-top: 0; color: var(--primary-color); text-align: center; }
+        
+        .quote-card {
+            text-align: center; font-style: italic; color: var(--text-color); font-size: 1.1em;
+            line-height: 1.6; border-left: 4px solid var(--primary-color); padding: 15px;
+        }
+
+        .home-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .home-btn {
+            background-color: var(--card-background); color: var(--primary-color); padding: 20px 15px;
+            text-align: center; border-radius: 12px; font-size: 1.1em; font-weight: 600;
+            cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07); border: 1px solid var(--primary-color);
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+        }
+        .home-btn svg { width: 32px; height: 32px; fill: var(--primary-color); transition: fill 0.3s; }
+        .home-btn:hover {
+            transform: translateY(-5px); box-shadow: 0 8px 16px rgba(16, 185, 129, 0.2);
+            background-color: var(--primary-color); color: white;
+        }
+        .home-btn:hover svg { fill: white; }
+
+        .footer-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background-color: var(--footer-background); display: flex; justify-content: space-around;
+            padding: 5px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            border-top-left-radius: 15px; border-top-right-radius: 15px;
+            z-index: 100;
+        }
+        .nav-btn {
+            background: none; border: none; color: var(--text-color); cursor: pointer; text-align: center;
+            display: flex; flex-direction: column; align-items: center; gap: 2px;
+            transition: color 0.3s; flex-grow: 1;
+        }
+        .nav-btn svg { fill: currentcolor; width: 22px; height: 22px; }
+        .nav-btn span { font-size: 0.8em; }
+        .nav-btn.active, .nav-btn:hover { color: var(--primary-color); }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px;
+            box-sizing: border-box; background-color: var(--input-background); color: var(--text-color);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+        }
+        
+        .ot-type-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .ot-type-group label {
+            padding: 12px; border: 1px solid var(--border-color); border-radius: 8px;
+            text-align: center; cursor: pointer; transition: background-color 0.3s, border-color 0.3s;
+        }
+        .ot-type-group input[type="radio"] { display: none; }
+        .ot-type-group input[type="radio"]:checked + label {
+            background-color: var(--primary-color); border-color: var(--primary-hover-color);
+            color: white; font-weight: 600;
+        }
+
+        button, .button {
+            background-color: var(--primary-color); color: white; padding: 12px 20px; border: none;
+            border-radius: 8px; cursor: pointer; font-size: 1em; font-weight: 500;
+            transition: background-color 0.3s, transform 0.2s; width: 100%;
+        }
+        button:disabled { background-color: #9ca3af; cursor: not-allowed; }
+        button:hover:not(:disabled), .button:hover { background-color: var(--primary-hover-color); transform: translateY(-2px); }
+        button.secondary { background-color: var(--secondary-color); }
+        button.secondary:hover { background-color: var(--secondary-hover-color); }
+
+        /* Overtime List Table Styling */
+        .overtime-table-wrapper { overflow-x: auto; }
+        .overtime-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .overtime-table th, .overtime-table td { padding: 12px 8px; text-align: center; border-bottom: 1px solid var(--border-color); }
+        .overtime-table th { background-color: var(--table-header-bg); color: white; font-weight: 600; }
+        .overtime-table td { font-size: 0.9em; }
+        .overtime-table .actions { display: flex; justify-content: center; gap: 10px; }
+        .overtime-table .actions button {
+            background: none; border: none; cursor: pointer; padding: 5px; width: auto;
+        }
+        .overtime-table .actions .edit-btn svg { fill: var(--primary-color); }
+        .overtime-table .actions .delete-btn svg { fill: var(--secondary-color); }
+        .overtime-table .actions .save-btn svg { fill: #10b981; }
+        .overtime-table tfoot td { font-weight: bold; font-size: 1.1em; color: var(--primary-color); background-color: var(--card-background); }
+        #list-month-header {
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-hover-color));
+            color: white; text-align: center; padding: 10px; border-radius: 8px; font-size: 1.2em;
+        }
+
+        .list-controls { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+
+        .calculation-results { margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 10px; }
+        .result-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 5px; font-size: 0.95em; }
+        .result-row span:first-child { font-weight: 500; }
+        .result-row span:last-child { font-weight: 600; background-color: var(--background-color); padding: 4px 8px; border-radius: 6px; }
+        .result-row.deduction span:last-child { color: var(--secondary-color); }
+        .result-total {
+            margin-top: 10px; padding: 12px; border-radius: 8px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-hover-color));
+            color: white; display: flex; justify-content: space-between; align-items: center;
+            font-size: 1.1em; font-weight: 600;
+        }
+        
+        .report-month { margin-bottom: 25px; }
+        .report-month h4 { border-bottom: 2px solid var(--primary-color); padding-bottom: 5px; }
+        .report-month p { display: flex; justify-content: space-between; }
+        .report-month p span:last-child { font-weight: bold; }
+        .report-total { font-weight: bold; color: var(--primary-color); }
+        
+        .settings-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+        .settings-item:last-of-type { border-bottom: none; }
+        .settings-item span { font-weight: 500; }
+        .switch { position: relative; display: inline-block; width: 50px; height: 28px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .4s; }
+        input:checked + .slider { background-color: var(--primary-color); }
+        input:checked + .slider:before { transform: translateX(22px); }
+        .slider.round { border-radius: 28px; }
+        .slider.round:before { border-radius: 50%; }
+
+        #toast {
+            position: fixed; bottom: -100px; left: 50%;
+            transform: translateX(-50%); padding: 16px 24px; border-radius: 8px;
+            background-color: var(--toast-success-bg); color: var(--toast-text-color);
+            font-weight: 500; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: bottom 0.5s ease-in-out; z-index: 1000;
+        }
+        #toast.show { bottom: 80px; }
+        #toast.error { background-color: var(--toast-error-bg); }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    
+    <div id="main-app">
+        <div class="header">WORK HOURS +</div>
+
+        <div class="container">
+            <!-- Home Page -->
+            <div id="home" class="page active">
+                <div class="card"><div id="quoteDisplay" class="quote-card"></div></div>
+                <div class="home-buttons">
+                    <div class="home-btn" onclick="showPage('addOvertime')"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span data-lang-key="addOvertime">ওভারটাইম যুক্ত করুন</span></div>
+                    <div class="home-btn" onclick="showPage('overtimeList')"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7zm-4 6h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg><span data-lang-key="overtimeList">ওভারটাইম তালিকা</span></div>
+                    <div class="home-btn" onclick="showPage('others')"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M20 6h-8l-2-2H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm0 12H4V6h5.17l2 2H20v10zM9 12h2v4h-2zM13 12h2v4h-2z"/></svg><span data-lang-key="others">অন্যান্য</span></div>
+                    <div class="home-btn" onclick="showPage('report')"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span data-lang-key="report">রিপোর্ট</span></div>
+                </div>
+            </div>
+            
+            <div id="addOvertime" class="page">
+                <div class="card">
+                    <h2 data-lang-key="addOvertime">ওভারটাইম যুক্ত করুন</h2>
+                    <form id="overtimeForm">
+                        <div class="form-group"><label for="otDate" data-lang-key="date">তারিখ:</label><input type="date" id="otDate" required></div>
+                        <div class="form-group">
+                            <label data-lang-key="otType">ওভারটাইমের ধরন:</label>
+                            <div class="ot-type-group">
+                                <input type="radio" id="type_regular" name="otType" value="regular"><label for="type_regular" data-lang-key="regularOT">নিয়মিত ওটি</label>
+                                <input type="radio" id="type_night" name="otType" value="night"><label for="type_night" data-lang-key="nightDuty">নাইট ডিউটি</label>
+                                <input type="radio" id="type_day" name="otType" value="day"><label for="type_day" data-lang-key="dayDuty">দিনের ডিউটি</label>
+                                <input type="radio" id="type_holiday" name="otType" value="holiday"><label for="type_holiday" data-lang-key="holiday">বন্ধের দিন</label>
+                                <input type="radio" id="type_leave" name="otType" value="leave"><label for="type_leave" data-lang-key="leave">ছুটি</label>
+                                <input type="radio" id="type_absent" name="otType" value="absent"><label for="type_absent" data-lang-key="absent">অনুপস্থিত</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="otHours" data-lang-key="otHours">ওভারটাইম (ঘন্টা):</label>
+                            <input type="number" id="otHours" min="0" value="0" step="0.1" required>
+                        </div>
+                        <button type="submit" data-lang-key="save">সংরক্ষণ করুন</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div id="overtimeList" class="page">
+                <div class="card">
+                    <h2 data-lang-key="overtimeList">ওভারটাইম তালিকা</h2>
+                    <div id="list-month-header"></div>
+                    <div class="overtime-table-wrapper">
+                        <table class="overtime-table">
+                            <thead>
+                                <tr>
+                                    <th data-lang-key="date">তারিখ</th>
+                                    <th data-lang-key="otType">ধরন</th>
+                                    <th data-lang-key="otHours">ঘন্টা</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="overtimeListContainer"></tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="2" data-lang-key="totalOT">মোট ওভারটাইম</td>
+                                    <td id="totalOvertimeHours" colspan="2">0</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div class="list-controls">
+                        <button id="showLastMonthBtn" class="button secondary" data-lang-key="showLastMonth">গত মাসের তালিকা দেখুন</button>
+                        <button id="showCurrentMonthBtn" class="button" style="display:none;" data-lang-key="showCurrentMonth">বর্তমান মাসের তালিকা দেখুন</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="others" class="page"><div class="card"><h2 data-lang-key="otherBills">অন্যান্য বিল</h2><form id="othersForm"><div class="form-group"><label for="attendanceBonus" data-lang-key="attendanceBonus">হাজিরা বোনাস:</label><input type="number" id="attendanceBonus" min="0" placeholder="টাকার পরিমাণ"></div><div class="form-group"><label for="nightBill" data-lang-key="nightBill">নাইট বিল:</label><input type="number" id="nightBill" min="0" placeholder="টাকার পরিমাণ"></div><div class="form-group"><label for="tiffinBill" data-lang-key="tiffinBill">টিফিন বিল:</label><input type="number" id="tiffinBill" min="0" placeholder="টাকার পরিমাণ"></div><div class="form-group"><label for="absentDays" data-lang-key="absentDays">অনুপস্থিতির দিন:</label><input type="number" id="absentDays" min="0" placeholder="দিনের সংখ্যা"></div><button type="submit" data-lang-key="save">সংরক্ষণ করুন</button></form></div></div>
+            <div id="report" class="page"><div class="card"><h2 data-lang-key="report">রিপোর্ট</h2><div id="currentMonthReport" class="report-month"></div><div id="lastMonthReport" class="report-month"></div><canvas id="reportChart"></canvas></div></div>
+            <div id="calculator" class="page"><div class="card"><h2 data-lang-key="calculate">হিসাব করুন</h2><form id="calculatorForm"><div class="form-group"><label for="totalSalary" data-lang-key="totalSalary">মোট বেতন:</label><input type="number" id="totalSalary" placeholder="টাকার পরিমাণ" required></div><div class="form-group"><label for="totalOvertime" data-lang-key="totalOvertime">মোট ওভারটাইম:</label><input type="number" id="totalOvertime" placeholder="মোট ঘন্টা" required></div><button type="submit" data-lang-key="calculate">হিসাব করুন</button></form><div id="calculationResult" class="calculation-results"></div></div></div>
+
+            <div id="settings" class="page">
+                <div class="card">
+                    <h2 data-lang-key="settings">সেটিংস</h2>
+                    <div class="settings-item"><span data-lang-key="language">ভাষা (BN/EN)</span><label class="switch"><input type="checkbox" id="languageSwitch"><span class="slider round"></span></label></div>
+                    <div class="settings-item"><span data-lang-key="darkMode">ডার্ক মোড</span><label class="switch"><input type="checkbox" id="darkMode"><span class="slider round"></span></label></div>
+                    <button onclick="resetAllData()" class="secondary" data-lang-key="resetData" style="margin-top: 20px;">সব ডেটা রিসেট করুন</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-nav">
+            <button id="nav-home" class="nav-btn active" onclick="showPage('home')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h4z"/></svg><span data-lang-key="home">হোম</span></button>
+            <button id="nav-overtimeList" class="nav-btn" onclick="showPage('overtimeList')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M14 10H2v2h12v-2zm0-4H2v2h12V6zM2 16h8v-2H2v2zm19.5-4.5L23 13l-6.99 7-4.51-4.5L13 14l3.01 3 5.49-5.5z"/></svg><span data-lang-key="list">তালিকা</span></button>
+            <button id="nav-calculator" class="nav-btn" onclick="showPage('calculator')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 14H7V7h10v10z"/><path d="M9 11h2v2H9zm4 0h2v2h-2zm-4 4h2v2H9zm4 0h2v2h-2z"/></svg><span data-lang-key="calculator">ক্যালকুলেটর</span></button>
+            <button id="nav-settings" class="nav-btn" onclick="showPage('settings')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12-.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l-.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0-.61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/></svg><span data-lang-key="settings">সেটিংস</span></button>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+        const translations = {
+            bn: {
+                appName: "WORK HOURS +", addOvertime: "ওভারটাইম যুক্ত করুন", overtimeList: "ওভারটাইম তালিকা", others: "অন্যান্য",
+                report: "রিপোর্ট", date: "তারিখ", otType: "ধরন", regularOT: "নিয়মিত ওটি", nightDuty: "নাইট ডিউটি",
+                dayDuty: "দিনের ডিউটি", holiday: "বন্ধের দিন", leave: "ছুটি", absent: "অনুপস্থিত", otHours: "ঘন্টা",
+                save: "সংরক্ষণ করুন", list: "তালিকা", calculator: "ক্যালকুলেটর", settings: "সেটিংস", home: "হোম",
+                otherBills: "অন্যান্য বিল", attendanceBonus: "হাজিরা বোনাস:", nightBill: "নাইট বিল:", tiffinBill: "টিফিন বিল:",
+                absentDays: "অনুপস্থিতির দিন:", calculate: "হিসাব করুন", totalSalary: "মোট বেতন:", totalOvertime: "মোট ওভারটাইম:",
+                language: "ভাষা (BN/EN)", darkMode: "ডার্ক মোড", resetData: "সব ডেটা রিসেট করুন",
+                deleteConfirm: "আপনি কি নিশ্চিতভাবে এই আইটেমটি ডিলেট করতে চান?",
+                alertSuccess: "সফলভাবে সংরক্ষণ করা হয়েছে।",
+                absentSuccess: "অনুপস্থিতি যোগ করা হয়েছে।",
+                selectOtType: "ওভারটাইমের ধরণ নির্বাচন করুন।",
+                basicSalary: "মূল বেতন", otRate: "প্রতি ঘন্টা ওভারটাইম রেট", otAmount: "ওভারটাইমের পরিমাণ",
+                attendanceBonusLabel: "উপস্থিত বোনাস", otherBillsLabel: "অন্যান্য বিল", absentDeductionLabel: "অনুপস্থিতির কর্তন",
+                totalPayable: "আপনি পাবেন", currentMonth: "বর্তমান মাস:", lastMonth: "গত মাস:", totalOT: "মোট ওভারটাইম",
+                showLastMonth: "গত মাসের তালিকা দেখুন", showCurrentMonth: "বর্তমান মাসের তালিকা দেখুন",
+                noData: "কোনো ওভারটাইম ডেটা পাওয়া যায়নি।",
+            },
+            en: {
+                appName: "WORK HOURS +", addOvertime: "Add Overtime", overtimeList: "Overtime List", others: "Others",
+                report: "Report", date: "Date", otType: "Type", regularOT: "Regular OT", nightDuty: "Night Duty",
+                dayDuty: "Day Duty", holiday: "Holiday", leave: "Leave", absent: "Absent", otHours: "Hours",
+                save: "Save", list: "List", calculator: "Calculator", settings: "Settings", home: "Home", otherBills: "Other Bills",
+                attendanceBonus: "Attendance Bonus:", nightBill: "Night Bill:", tiffinBill: "Tiffin Bill:", absentDays: "Absent Days:",
+                calculate: "Calculate", totalSalary: "Total Salary:", totalOvertime: "Total Overtime:", language: "Language (BN/EN)",
+                darkMode: "Dark Mode", resetData: "Reset All Data", deleteConfirm: "Are you sure you want to delete this item?",
+                alertSuccess: "Saved successfully.",
+                absentSuccess: "Absence has been logged.",
+                selectOtType: "Please select an overtime type.",
+                basicSalary: "Basic Salary", otRate: "Per Hour OT Rate",
+                otAmount: "Overtime Amount", attendanceBonusLabel: "Attendance Bonus", otherBillsLabel: "Other Bills",
+                absentDeductionLabel: "Absent Deduction", totalPayable: "Total Payable", currentMonth: "Current Month:",
+                lastMonth: "Last Month:", totalOT: "Total Overtime",
+                showLastMonth: "View Last Month's List", showCurrentMonth: "View Current Month's List",
+                noData: "No overtime data found.",
+            }
+        };
+
+        const quotes = [
+            "আপনার পরিশ্রমই আপনার সাফল্যের চাবিকাঠি।", "প্রতিটি সেলাই দেশের অর্থনীতিকে শক্তিশালী করে।",
+            "আপনার হাতেই তৈরি হয় বিশ্বমানের পোশাক।", "নিষ্ঠা আর সততা দিয়ে কাজ করলে সাফল্য আসবেই।",
+            "আপনি শুধু কর্মী নন, আপনি একজন গর্বিত শিল্পী।", "আপনার শ্রম দেশের জন্য এক অমূল্য সম্পদ।"
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeApp();
+            document.querySelectorAll('input[name="otType"]').forEach(radio => radio.addEventListener('change', handleOtTypeChange));
+            document.getElementById('overtimeForm').addEventListener('submit', saveOvertime);
+            document.getElementById('othersForm').addEventListener('submit', saveOtherBills);
+            document.getElementById('calculatorForm').addEventListener('submit', calculateSalary);
+            document.getElementById('darkMode').addEventListener('change', handleDarkModeChange);
+            document.getElementById('languageSwitch').addEventListener('change', handleLanguageChange);
+            document.getElementById('showLastMonthBtn').addEventListener('click', showLastMonth);
+            document.getElementById('showCurrentMonthBtn').addEventListener('click', () => {
+                const now = new Date();
+                loadOvertimeList(now.getMonth(), now.getFullYear());
+                document.getElementById('showCurrentMonthBtn').style.display = 'none';
+                document.getElementById('showLastMonthBtn').style.display = 'block';
+            });
+        });
+
+        function initializeApp() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.getElementById('darkMode').checked = (savedTheme === 'dark');
+
+            const savedLang = localStorage.getItem('language') || 'bn';
+            document.getElementById('languageSwitch').checked = (savedLang === 'en');
+            
+            loadOtherBills();
+            showPage('home');
+        }
+        
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = type;
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        function applyLanguage(lang) {
+            document.querySelectorAll('[data-lang-key]').forEach(element => {
+                const key = element.getAttribute('data-lang-key');
+                if (translations[lang] && translations[lang][key]) { element.textContent = translations[lang][key]; }
+            });
+            document.documentElement.lang = lang;
+            updateHeaderText();
+            
+            const currentPageId = document.querySelector('.page.active')?.id || 'home';
+            if (currentPageId === 'report') generateReport();
+            if (currentPageId === 'overtimeList') {
+                const now = new Date();
+                loadOvertimeList(now.getMonth(), now.getFullYear());
+            }
+        }
+
+        function handleLanguageChange(e) {
+            const lang = e.target.checked ? 'en' : 'bn';
+            localStorage.setItem('language', lang);
+            applyLanguage(lang);
+        }
+
+        function handleDarkModeChange(e) {
+            const theme = e.target.checked ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        }
+
+        function updateHeaderText() {
+            const pageId = document.querySelector('.page.active')?.id || 'home';
+            const lang = localStorage.getItem('language') || 'bn';
+            const header = document.querySelector('.header');
+            const pageTitleKey = {
+                home: 'appName', addOvertime: 'addOvertime', overtimeList: 'overtimeList',
+                others: 'others', report: 'report', calculator: 'calculator', settings: 'settings'
+            }[pageId];
+            header.textContent = translations[lang][pageTitleKey] || translations[lang]['appName'];
+        }
+
+        function loadQuote() {
+            const quoteDisplay = document.getElementById('quoteDisplay');
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            quoteDisplay.textContent = `"${quotes[randomIndex]}"`;
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            const activeNavButton = document.querySelector(`#nav-${pageId}`);
+            if(activeNavButton) activeNavButton.classList.add('active'); else document.querySelector('#nav-home').classList.add('active');
+
+            const lang = localStorage.getItem('language') || 'bn';
+            applyLanguage(lang);
+
+            if (pageId === 'home') loadQuote();
+            if (pageId === 'report') generateReport();
+            if (pageId === 'overtimeList') {
+                const now = new Date();
+                loadOvertimeList(now.getMonth(), now.getFullYear());
+                document.getElementById('showCurrentMonthBtn').style.display = 'none';
+                document.getElementById('showLastMonthBtn').style.display = 'block';
+            }
+            if (pageId === 'addOvertime') {
+                document.getElementById('overtimeForm').reset();
+                document.getElementById('otDate').valueAsDate = new Date();
+            }
+             if (pageId === 'others') {
+                loadOtherBills();
+            }
+        }
+        
+        function handleOtTypeChange() {
+            const selectedType = document.querySelector('input[name="otType"]:checked').value;
+            const otHoursInput = document.getElementById('otHours');
+            otHoursInput.disabled = (selectedType === 'absent' || selectedType === 'leave');
+            if (otHoursInput.disabled) { otHoursInput.value = 0; }
+        }
+        
+        function saveOvertime(e) {
+            e.preventDefault();
+            const lang = localStorage.getItem('language') || 'bn';
+            const dateValue = document.getElementById('otDate').value;
+            const selectedType = document.querySelector('input[name="otType"]:checked');
+
+            if (!selectedType) {
+                showToast(translations[lang].selectOtType, 'error');
+                return;
+            }
+            const typeValue = selectedType.value;
+
+            if (typeValue === 'absent') {
+                let bills = JSON.parse(localStorage.getItem('otherBills')) || { absentDays: 0 };
+                bills.absentDays = (parseInt(bills.absentDays) || 0) + 1;
+                localStorage.setItem('otherBills', JSON.stringify(bills));
+                showToast(translations[lang].absentSuccess);
+                document.getElementById('overtimeForm').reset();
+                document.getElementById('otDate').valueAsDate = new Date();
+                return;
+            }
+
+            const overtime = {
+                id: Date.now(),
+                date: dateValue,
+                type: typeValue,
+                hours: document.getElementById('otHours').value
+            };
+            let overtimes = JSON.parse(localStorage.getItem('overtimes')) || [];
+            overtimes.push(overtime);
+            overtimes.sort((a, b) => new Date(b.date) - new Date(a.date));
+            localStorage.setItem('overtimes', JSON.stringify(overtimes));
+            
+            showToast(translations[lang].alertSuccess);
+            showPage('overtimeList');
+        }
+
+        function loadOvertimeList(month, year) {
+            const overtimes = JSON.parse(localStorage.getItem('overtimes')) || [];
+            const container = document.getElementById('overtimeListContainer');
+            const lang = localStorage.getItem('language') || 'bn';
+            container.innerHTML = '';
+            
+            const monthName = new Date(year, month).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-US', { month: 'long', year: 'numeric' });
+            document.getElementById('list-month-header').textContent = `${translations[lang].appName} - ${monthName}`;
+
+            const filteredOvertimes = overtimes.filter(ot => {
+                const otDate = new Date(ot.date);
+                return otDate.getMonth() === month && otDate.getFullYear() === year;
+            });
+
+            if (filteredOvertimes.length === 0) {
+                container.innerHTML = `<tr><td colspan="4">${translations[lang].noData}</td></tr>`;
+                document.getElementById('totalOvertimeHours').textContent = '0';
+                return;
+            }
+            
+            let totalHours = 0;
+            const typeTranslations = {
+                regular: translations[lang].regularOT, night: translations[lang].nightDuty, day: translations[lang].dayDuty,
+                holiday: translations[lang].holiday, leave: translations[lang].leave
+            };
+
+            filteredOvertimes.forEach(ot => {
+                const originalIndex = overtimes.findIndex(item => item.id === ot.id);
+                totalHours += parseFloat(ot.hours) || 0;
+
+                const row = document.createElement('tr');
+                row.dataset.id = originalIndex;
+                
+                const dateObj = new Date(ot.date);
+                const correctedDate = new Date(dateObj.getTime() + dateObj.getTimezoneOffset() * 60000);
+                const formattedDate = correctedDate.toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'short' });
+
+                row.innerHTML = `
+                    <td>${formattedDate}</td>
+                    <td>${typeTranslations[ot.type] || ot.type}</td>
+                    <td>${(ot.type !== 'leave') ? ot.hours : '-'}</td>
+                    <td class="actions">
+                        <button class="edit-btn" onclick="editOvertime(${originalIndex})">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                        </button>
+                        <button class="delete-btn" onclick="deleteOvertime(${originalIndex})">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                        </button>
+                    </td>`;
+                container.appendChild(row);
+            });
+            document.getElementById('totalOvertimeHours').textContent = totalHours.toFixed(1);
+        }
+
+        function editOvertime(index) {
+            const overtimes = JSON.parse(localStorage.getItem('overtimes')) || [];
+            const ot = overtimes[index];
+            if (ot.type === 'leave' || ot.type === 'absent') return;
+
+            const row = document.querySelector(`tr[data-id='${index}']`);
+            const hoursCell = row.children[2];
+            const actionsCell = row.children[3];
+            hoursCell.innerHTML = `<input type="number" value="${ot.hours}" step="0.1" style="width: 60px; text-align: center;">`;
+            actionsCell.innerHTML = `
+                <button class="save-btn" onclick="saveEditedOvertime(${index})">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 0 24 24" width="20px" fill="#FFFFFF"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>
+                </button>`;
+        }
+
+        function saveEditedOvertime(index) {
+            const row = document.querySelector(`tr[data-id='${index}']`);
+            const input = row.querySelector('input[type="number"]');
+            const newHours = parseFloat(input.value);
+
+            let overtimes = JSON.parse(localStorage.getItem('overtimes')) || [];
+            if (overtimes[index]) {
+                overtimes[index].hours = newHours;
+                localStorage.setItem('overtimes', JSON.stringify(overtimes));
+            }
+            const otDate = new Date(overtimes[index].date);
+            loadOvertimeList(otDate.getMonth(), otDate.getFullYear());
+        }
+        
+        function deleteOvertime(index) {
+            const lang = localStorage.getItem('language') || 'bn';
+            if (confirm(translations[lang].deleteConfirm)) {
+                let overtimes = JSON.parse(localStorage.getItem('overtimes')) || [];
+                const otDate = new Date(overtimes[index].date);
+                overtimes.splice(index, 1);
+                localStorage.setItem('overtimes', JSON.stringify(overtimes));
+                loadOvertimeList(otDate.getMonth(), otDate.getFullYear());
+            }
+        }
+        
+        function showLastMonth(){
+            const now = new Date();
+            const lastMonth = now.getMonth() === 0 ? 11 : now.getMonth() - 1;
+            const lastMonthYear = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+            loadOvertimeList(lastMonth, lastMonthYear);
+
+            document.getElementById('showLastMonthBtn').style.display = 'none';
+            document.getElementById('showCurrentMonthBtn').style.display = 'block';
+        }
+
+        function saveOtherBills(e) {
+            e.preventDefault();
+            const bills = {
+                attendanceBonus: document.getElementById('attendanceBonus').value,
+                nightBill: document.getElementById('nightBill').value,
+                tiffinBill: document.getElementById('tiffinBill').value,
+                absentDays: document.getElementById('absentDays').value
+            };
+            localStorage.setItem('otherBills', JSON.stringify(bills));
+            const lang = localStorage.getItem('language') || 'bn';
+            showToast(translations[lang].alertSuccess);
+        }
+
+        function loadOtherBills() {
+            const bills = JSON.parse(localStorage.getItem('otherBills')) || {};
+            document.getElementById('attendanceBonus').value = bills.attendanceBonus || '';
+            document.getElementById('nightBill').value = bills.nightBill || '';
+            document.getElementById('tiffinBill').value = bills.tiffinBill || '';
+            document.getElementById('absentDays').value = bills.absentDays || '';
+        }
+
+        function calculateSalary(e) {
+            e.preventDefault();
+            const totalSalary = parseFloat(document.getElementById('totalSalary').value);
+            const totalOvertime = parseFloat(document.getElementById('totalOvertime').value);
+            const lang = localStorage.getItem('language') || 'bn';
+            if(isNaN(totalSalary) || isNaN(totalOvertime)) {
+                showToast(lang === 'bn' ? "অনুগ্রহ করে সঠিক সংখ্যা ইনপুট দিন।" : "Please enter valid numbers.", "error"); return;
+            }
+            const otherBills = JSON.parse(localStorage.getItem('otherBills')) || {};
+            let attendanceBonus = parseFloat(otherBills.attendanceBonus) || 0;
+            const nightBill = parseFloat(otherBills.nightBill) || 0;
+            const tiffinBill = parseFloat(otherBills.tiffinBill) || 0;
+            const absentDays = parseInt(otherBills.absentDays) || 0;
+
+            const basicSalary = (totalSalary - 2450) / 1.5;
+            
+            // যদি অনুপস্থিত থাকে তবে হাজিরা বোনাস পাবে না
+            if (absentDays > 0) {
+                attendanceBonus = 0;
+            }
+            
+            const overtimeRate = (basicSalary / 208) * 2;
+            const overtimePay = overtimeRate * totalOvertime;
+            const otherBillsTotal = nightBill + tiffinBill;
+            
+            const deductionPerDay = basicSalary / 30;
+            const absentDeduction = deductionPerDay * absentDays;
+
+            const totalPayable = totalSalary + overtimePay + attendanceBonus + otherBillsTotal - absentDeduction;
+            
+            document.getElementById('calculationResult').innerHTML = `
+                <div class="result-row"><span>${translations[lang].basicSalary}</span><span>${basicSalary.toFixed(2)}</span></div>
+                <div class="result-row"><span>${translations[lang].otRate}</span><span>${overtimeRate.toFixed(2)}</span></div>
+                <div class="result-row"><span>${translations[lang].otAmount}</span><span>${overtimePay.toFixed(2)}</span></div>
+                <div class="result-row"><span>${translations[lang].attendanceBonusLabel}</span><span>${attendanceBonus.toFixed(2)}</span></div>
+                <div class="result-row"><span>${translations[lang].otherBillsLabel}</span><span>${otherBillsTotal.toFixed(2)}</span></div>
+                <div class="result-row deduction"><span>${translations[lang].absentDeductionLabel} (${absentDays} দিন)</span><span>- ${absentDeduction.toFixed(2)}</span></div>
+                <div class="result-total"><span>${translations[lang].totalPayable}</span><span>${totalPayable.toFixed(2)}</span></div>`;
+        }
+
+
+        function resetAllData() {
+            const lang = localStorage.getItem('language') || 'bn';
+            const confirmMsg = lang === 'bn' ? 'আপনি কি নিশ্চিতভাবে সমস্ত ডেটা মুছে ফেলতে চান? এটি আর ফেরত আনা যাবে না।' : 'Are you sure you want to delete all data? This cannot be undone.';
+            if (confirm(confirmMsg)) {
+                const theme = localStorage.getItem('theme');
+                const language = localStorage.getItem('language');
+                localStorage.clear();
+                if (theme) localStorage.setItem('theme', theme);
+                if (language) localStorage.setItem('language', language);
+                window.location.reload();
+            }
+        }
+
+        let myChart = null;
+        function generateReport() {
+            const overtimes = JSON.parse(localStorage.getItem('overtimes')) || [];
+            const lang = localStorage.getItem('language') || 'bn';
+            const now = new Date();
+            const currentMonth = now.getMonth(), currentYear = now.getFullYear();
+            const lastMonth = currentMonth === 0 ? 11 : currentMonth - 1;
+            const lastMonthYear = currentMonth === 0 ? currentYear - 1 : currentYear;
+            const processMonthData = (month, year) => {
+                let data = { regular: 0, night: 0, day: 0, holiday: 0, total: 0 };
+                overtimes.forEach(ot => {
+                    const otDate = new Date(ot.date);
+                    if (otDate.getMonth() === month && otDate.getFullYear() === year) {
+                        const hours = parseFloat(ot.hours) || 0;
+                        if (ot.type in data) data[ot.type] += hours;
+                        data.total += hours;
+                    }
+                });
+                return data;
+            };
+            const currentMonthData = processMonthData(currentMonth, currentYear);
+            const lastMonthData = processMonthData(lastMonth, lastMonthYear);
+            const generateMonthHTML = (data, month, year) => {
+                const monthName = new Date(year, month).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-US', { month: 'long', year: 'numeric' });
+                return `<h4>${monthName}</h4>
+                    <p><span>${translations[lang].regularOT}</span> <span>${data.regular.toFixed(1)}</span></p>
+                    <p><span>${translations[lang].nightDuty}</span> <span>${data.night.toFixed(1)}</span></p>
+                    <p><span>${translations[lang].dayDuty}</span> <span>${data.day.toFixed(1)}</span></p>
+                    <p><span>${translations[lang].holiday}</span> <span>${data.holiday.toFixed(1)}</span></p>
+                    <p class="report-total"><span>${translations[lang].totalOT}</span> <span>${data.total.toFixed(1)}</span></p>`;
+            };
+            document.getElementById('currentMonthReport').innerHTML = `<h3>${translations[lang].currentMonth}</h3>` + generateMonthHTML(currentMonthData, currentMonth, currentYear);
+            document.getElementById('lastMonthReport').innerHTML = `<h3>${translations[lang].lastMonth}</h3>` + generateMonthHTML(lastMonthData, lastMonth, lastMonthYear);
+            
+            const ctx = document.getElementById('reportChart').getContext('2d');
+            if(myChart) { myChart.destroy(); }
+            myChart = new Chart(ctx, { type: 'bar',
+                data: {
+                    labels: [translations[lang].regularOT, translations[lang].nightDuty, translations[lang].dayDuty, translations[lang].holiday],
+                    datasets: [{ label: `${translations[lang].currentMonth}`, data: [currentMonthData.regular, currentMonthData.night, currentMonthData.day, currentMonthData.holiday],
+                        backgroundColor: 'rgba(52, 211, 153, 0.5)', borderColor: '#10b981', borderWidth: 1.5 }]
+                },
+                options: { scales: { y: { beginAtZero: true } }, plugins: { legend: { display: true } } }
+            });
+        }
+    </script>
+</body>
+</html>
